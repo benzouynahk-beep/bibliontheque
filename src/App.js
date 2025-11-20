@@ -1,32 +1,85 @@
-import Header from "./composants/Header";
-import Footer from "./composants/Footer";
-import DashedList from "./composants/DashedList";
-import TableList from "./composants/TableList";
-import ListLivre from "./composants/ListLivre";
-const livres = [
-  { title: "1984", author: "George Orwell", publicationYear: 1949, genre: "Dystopian", rating: 4.8 ,prix: 90.97},
-  { title: "To Kill a Mockingbird", author: "Harper Lee", publicationYear: 1960, genre: "Classic", rating: 4.9,prix: 70.97 },
-  { title: "The Great Gatsby", author: "F. Scott Fitzgerald", publicationYear: 1925, genre: "Classic", rating: 4.4 ,prix: 15.97 },
-  { title: "Pride and Prejudice", author: "Jane Austen", publicationYear: 1813, genre: "Romance", rating: 4.7 ,prix: 97.97},
-  { title: "Moby-Dick", author: "Herman Melville", publicationYear: 1851, genre: "Adventure", rating: 4.1 ,prix: 30.97},
-  { title: "War and Peace", author: "Leo Tolstoy", publicationYear: 1869, genre: "Historical Fiction", rating: 4.5 ,prix: 58.97},
-  { title: "The Alchemist", author: "Paulo Coelho", publicationYear: 1988, genre: "Philosophical Fiction", rating: 4.7 ,prix: 8.97}
-];
+import React, { useState } from "react";
+import HeaderEx from "./composants/HeaderEx";
+import Lunette from "./composants/Lunette";
+import Texte from "./composants/Texte";
+
+// ✔ التصحيح هنا: خاص تكون بحرف كبير
+// import Formuler from "./composants/Formuler";
+import { categories } from "./composants/Data";
+import ExFormuler from "./composants/ExFormuler";
+import TestAPI from "./composants/TesteApi";
+
 
 
 function App() {
+
+  // const lunettes = [
+  //   { titre: "ORIA", categorie: "FEMME", prix: "790 DHS", photo: "logo192.png", conceptrice: "Asmae YOUALA" },
+  //   { titre: "FELIZ", categorie: "ENFANT", prix: "590 DHS", photo: "logo192.png" },
+  //   { titre: "GALILEA", categorie: "FEMME", prix: "790 DHS", photo: "logo192.png" },
+  //   { titre: "AUSTIN POLARIZED", categorie: "HOMME", prix: "790 DHS", photo: "logo192.png" },
+  //   { titre: "MASON", categorie: "HOMME", prix: "796 DHS", photo: "logo192.png" },
+  //   { titre: "MAGIC MOANA", categorie: "FEMME", prix: "1198 DHS", photo: "logo192.png" }
+  // ];
+
+  // const lunettesListStyle = {
+  //   display: 'grid',
+  //   gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+  //   gap: '20px',
+  //   padding: '20px'
+  // };
+
+  // const lunetteCardStyle = {
+  //   border: '1px solid #ccc',
+  //   borderRadius: '8px',
+  //   padding: '10px',
+  //   textAlign: 'center',
+  //   backgroundColor: '#f9f9f9',
+  //   transition: 'transform 0.2s'
+  // };
+
+  // const imgStyle = {
+  //   maxWidth: '100%',
+  //   height: 'auto',
+  //   borderRadius: '4px'
+  // };
+
+  // const [selectedCategory, setSelectedCategory] = useState(""); 
+
+  // const filteredLunettes = selectedCategory
+  //   ? lunettes.filter((lnt) => lnt.categorie === selectedCategory)
+  //   : lunettes;
+
   return (
     <div>
-      <Header />
-      <Footer />
-       <h2>Liste des Livres</h2>
-      <DashedList livres={livres} />
-       <h2 style={{ textAlign: "center", marginTop: "20px" }}>Table des Livres </h2>
-      <TableList livres={livres} />
-      <h2 style={{ textAlign: "center", marginTop: "20px" }}>Liste des Livres</h2>
-      <ListLivre livres={livres} />
-    </div>
+      {/* <Texte/>
 
+      <HeaderEx title="Lunettes de Luxe">
+        {categories.map((a, i) => (
+          <button key={i} onClick={() => setSelectedCategory(a)}>{a}</button>
+        ))}
+      </HeaderEx> */}
+
+      {/* <div style={lunettesListStyle}>
+        {filteredLunettes.map((a, i) => (
+          <div
+            key={i}
+            style={lunetteCardStyle}
+            onMouseOver={e => e.currentTarget.style.transform = 'scale(1.05)'}
+            onMouseOut={e => e.currentTarget.style.transform = 'scale(1)'}
+          >
+            <img src={a.photo} alt={a.titre} style={imgStyle} />
+            <h3>Titre : {a.titre}</h3>
+            <h3>Categorie : {a.categorie}</h3>
+            <h3>Prix : {a.prix}</h3>
+          </div>
+        ))}
+      </div> */}
+      {/* <Formuler /> */}
+      {/* <ExFormuler /> */}
+      <TestAPI />
+      
+    </div>
   );
 }
 
